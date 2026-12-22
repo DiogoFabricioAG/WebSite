@@ -1,4 +1,20 @@
 export function setupArchivePreview(playFolderTurn: () => void, lastFolderSoundAt: () => number, reducedMotion: MediaQueryList, root: HTMLElement) {
+  function showFocus(event: MouseEvent) {
+    const mark = document.createElement('span');
+    mark.className = 'click-focus';
+    mark.setAttribute('aria-hidden', 'true');
+    mark.style.left = event.clientX + 'px';
+    mark.style.top = event.clientY + 'px';
+    (document.querySelector('dialog[open]') ?? document.body).append(mark);
+    window.setTimeout(() => mark.remove(), 300);
+  }
+  window.addEventListener('pointerdown', event => {
+    if (event.isPrimary && event.pointerType !== 'touch' && event.button === 0) showFocus(event);
+  }, true);
+  window.addEventListener('click', event => {
+    if (event instanceof PointerEvent && event.pointerType === 'touch') showFocus(event);
+  }, true);
+
   const preview = document.querySelector<HTMLElement>('[data-archive-preview]');
   const files = preview?.querySelectorAll<HTMLAnchorElement>('[data-record]');
   files?.forEach(file => file.addEventListener('pointerenter', () => {
