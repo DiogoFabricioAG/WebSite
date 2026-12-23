@@ -31,6 +31,7 @@ const llmPrompt = [
         <div class="welcome-folder">
           <div class="welcome-folder-back" aria-hidden="true"><span>001 / PERSONAL ARCHIVE</span></div>
           <div class="welcome-foreground">
+            <div class="file-binding" aria-hidden="true"></div>
             <div class="welcome-sheet" aria-hidden="true"><span>PERSONAL ARCHIVE</span><span>SOFTWARE / AI SYSTEMS</span><i></i><i></i><i></i></div>
             <button type="button" class="welcome-folder-cover" data-enter-sound aria-describedby="welcome-description">
               <span class="welcome-cover-top"><span>PERSONAL ARCHIVE</span><span>DA / 001</span></span>
@@ -71,6 +72,7 @@ const llmPrompt = [
       <div class="folder-stack" data-archive-preview>
         <div class="folder-backing backing-three" aria-hidden="true"><span>03 / Kromata System</span></div>
         <div class="folder-backing backing-two" aria-hidden="true"><span>02 / Capictive</span></div>
+        <div class="file-binding" aria-hidden="true"></div>
         {selected.map((project, index) => <a class="cover-file" data-record={project.slug} href={`#${project.slug}-record`} hidden={index !== 0}>
           <div class="file-register"><span>Record / {String(project.order).padStart(2, '0')}</span><span aria-hidden="true">↗</span></div>
           {project.coverMark ? <Image class="cover-logo" src={project.coverMark} width={88} height={88} densities={[1, 2]} format="webp" alt="" loading="eager" /> : <div class="cover-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>}
@@ -270,13 +272,20 @@ const llmPrompt = [
   if (root.dataset.archiveOpening === 'pending' && welcome) {
     welcome.showModal();
     const enter = async (withSound: boolean) => {
-      if (!welcome.open) return;
+      if (!welcome.open || welcome.classList.contains('is-opening')) return;
+      const sheet = welcome.querySelector<HTMLElement>('.welcome-sheet');
+      const cover = welcome.querySelector<HTMLElement>('.welcome-folder-cover');
+      for (const layer of [sheet, cover]) {
+        if (layer) layer.style.setProperty('--start-pose', getComputedStyle(layer).transform);
+      }
       soundEnabled = withSound;
       welcome.querySelectorAll('button').forEach(button => { button.disabled = true; });
       const audioReady = withSound ? Promise.race([enableKeyboardAudio(), new Promise(resolve => setTimeout(resolve, 2000))]) : Promise.resolve();
       if (withSound) void prepareFolderAudio().then(() => { if (welcome.open) playFolderTurn(); });
       welcome.classList.add('is-opening');
-      await Promise.all([audioReady, new Promise(resolve => setTimeout(resolve, reducedMotion.matches ? 0 : 700))]);
+      const extraction = sheet?.getAnimations()
+        .find(animation => animation instanceof CSSAnimation && animation.animationName === 'extract-sheet');
+      await Promise.allSettled([audioReady, extraction?.finished]);
       try { sessionStorage.setItem('diogo-archive-opening-v1', '1'); sessionStorage.setItem('diogo-archive-sound', withSound ? 'on' : 'off'); } catch {}
       const reveal = () => {
         delete root.dataset.archiveOpening;
