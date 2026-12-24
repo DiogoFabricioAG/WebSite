@@ -3,10 +3,22 @@ import { profile, communities, certifications } from '../data/portfolio';
 import EducationSection from './EducationSection.astro';
 ---
 <section id="sobre-mi" class="section" aria-labelledby="about-heading">
-  <div class="section-heading"><div><p class="eyebrow">About</p><h2 id="about-heading">Curiosity, with a practical purpose.</h2></div></div>
-  <div class="about-grid">
+  <div class="personal-file">
+    <figure class="file-photo">
+      <div class="photo-print">
+        <img src="/avatar-26-color.png" width="280" height="320" alt={profile.name} loading="lazy" />
+      </div>
+      <figcaption>{profile.name}<span>DA / 001</span></figcaption>
+    </figure>
     <div class="about-copy">
+      <p class="eyebrow">About / Personal record</p>
+      <h2 id="about-heading">Behind the systems<span>.</span></h2>
       <p>{profile.about}</p><p>{profile.context}</p>
+    </div>
+  </div>
+  <div class="about-grid">
+    <EducationSection />
+    <div class="about-copy">
       <section class="certifications" aria-labelledby="certifications-heading">
         <h3 id="certifications-heading" class="eyebrow">Certifications</h3>
         {certifications.map(item => <article class="certification-item"><p class="small-text">{item.issuer} / {item.date}</p><h4>{item.title}</h4><a class="certification-link" href={item.url}>View credential <span aria-hidden="true">↗</span></a></article>)}
@@ -21,6 +33,5 @@ import EducationSection from './EducationSection.astro';
       </div>
       <div class="languages"><h3 class="eyebrow">Languages</h3><dl>{profile.languages.map(item => <div><dt>{item.language}</dt><dd>{item.level}</dd></div>)}</dl></div>
     </div>
-    <EducationSection />
   </div>
 </section>

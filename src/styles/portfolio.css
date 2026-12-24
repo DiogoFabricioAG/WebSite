@@ -382,10 +382,9 @@ section, article[id], #educacion, #main { scroll-margin-top: 100px; }
 .education-item h4 { font-size: 16px; line-height: 1.4; }
 .education-program { font-size: 14px; margin-top: 4px; }
 .education-item p:last-child { color: var(--muted); font-size: 13px; margin-top: 8px; }
-.contact-section { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 48px; }
 .contact-section h2 { font-size: clamp(40px, 5vw, 64px); font-stretch: 80%; letter-spacing: -2px; line-height: 1; max-width: 600px; margin-top: 20px; }
-.contact-section > div > p:last-child { color: var(--muted); font-size: 15px; margin-top: 24px; max-width: 400px; }
-.contact-links { justify-self: end; min-width: 0; }
+.postcard > div:first-child > p:last-child { color: var(--muted); font-size: 15px; margin-top: 24px; max-width: 400px; }
+
 .contact-email { display: inline-block; min-height: 44px; font-size: clamp(17px, 2vw, 25px); letter-spacing: -.7px; overflow-wrap: anywhere; }
 .contact-email > span { color: var(--accent); }
 .contact-links .text-links { color: var(--muted); margin-top: 12px; }
@@ -503,11 +502,11 @@ section, article[id], #educacion, #main { scroll-margin-top: 100px; }
   .focus-area h3 { font-size: 19px; }
   .focus-area > p { font-size: 13px; }
   .focus-area .focus-detail { font-size: 9px; }
-  .split-section, .about-grid, .contact-section { grid-template-columns: 1fr; gap: 32px; }
+  .split-section, .about-grid { grid-template-columns: 1fr; gap: 32px; }
   .timeline { padding-left: 20px; }
   .about-copy > p { font-size: 16px; }
   .contact-section h2 { font-size: 48px; }
-  .contact-links { justify-self: start; }
+
   .contact-email { font-size: 22px; }
   .site-footer { flex-direction: column; align-items: flex-start; gap: 8px; }
   .site-footer .text-links { gap: 16px; }

@@ -2,9 +2,26 @@
 import { profile } from '../data/portfolio';
 ---
 <section id="contacto" class="section contact-section" aria-labelledby="contact-heading">
-  <div><p class="eyebrow">Contact</p><h2 id="contact-heading">Let's build something useful.</h2><p>Have an engineering challenge or an idea to explore? Let's talk.</p></div>
+  <div class="postcard">
+  <div><p class="eyebrow">Contact / Correspondence</p><h2 id="contact-heading">Let's build something useful.</h2><p>Have an engineering challenge or an idea to explore? Let's talk.</p></div>
   <div class="contact-links">
+    <svg class="postage" viewBox="0 0 190 110" aria-hidden="true" fill="none" stroke="currentColor">
+      <g transform="rotate(6 140 55)">
+        <rect x="102" y="9" width="76" height="92" fill="#a94d28" stroke="#faf6e7" stroke-dasharray="4 3" stroke-width="8"/>
+        <path stroke="#ffe8c6" d="M110 17H170V93H110Z M110 74L129 44L143 62L157 37L170 57 M112 76L137 59L147 69L160 56L170 67 M110 78H170"/>
+        <circle cx="127" cy="33" r="8" fill="#ffe8c6" stroke="none"/>
+        <text x="140" y="89" text-anchor="middle" fill="#ffe8c6" stroke="none" font-size="10" letter-spacing="3">PERU</text>
+      </g>
+      <g opacity=".76" transform="rotate(-9 76 60)">
+        <circle cx="76" cy="60" r="34"/><circle cx="76" cy="60" r="30"/>
+        <path d="M47 51H105M47 69H105"/>
+        <text x="76" y="64" text-anchor="middle" stroke="none" fill="currentColor" font-size="11" letter-spacing="2">LIMA</text>
+        {[43,50,57,64].map(y => <path d={`M3 ${y}q12 -6 23 0t20 0M109 ${y}q12 -6 23 0t20 0`}/>)}
+      </g>
+    </svg>
+    <p class="eyebrow">To / {profile.name}</p>
     <a class="contact-email" href={`mailto:${profile.email}`}>{profile.email} <span aria-hidden="true">↗</span></a>
     <div class="text-links"><a href={profile.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a><a href={profile.github}>GitHub <span aria-hidden="true">↗</span></a></div>
+  </div>
   </div>
 </section>
